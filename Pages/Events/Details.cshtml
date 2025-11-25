@@ -1,0 +1,113 @@
+@page "{id:int}"
+@model ticket_land.Pages.Events.DetailsModel
+@{
+    ViewData["Title"] = Model.Event.Title;
+}
+
+<div class="bg-white">
+    <div class="pt-6 pb-16 sm:pb-24">
+        <!-- Image Gallery -->
+        <div class="mt-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-1 lg:gap-x-8">
+                <div class="aspect-w-16 aspect-h-9 rounded-lg overflow-hidden bg-gray-100">
+                    <img src="@Model.Event.ImageUrl" alt="@Model.Event.Title" class="w-full h-full object-center object-cover">
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-2xl mx-auto px-4 pt-10 sm:px-6 lg:max-w-7xl lg:pt-16 lg:px-8 lg:grid lg:grid-cols-3 lg:grid-rows-[auto,auto,1fr] lg:gap-x-8">
+            <div class="lg:col-span-2 lg:border-r lg:border-gray-200 lg:pr-8">
+                <h1 class="text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl">@Model.Event.Title</h1>
+                <div class="mt-2 flex items-center text-sm text-gray-500">
+                    <svg class="flex-shrink-0 mr-1.5 h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    @Model.Event.Location
+                </div>
+                <div class="mt-2 flex items-center text-sm text-gray-500">
+                    <svg class="flex-shrink-0 mr-1.5 h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    @Model.Event.Date.ToShortDateString() a las @Model.Event.Time.ToString(@"hh\:mm")
+                </div>
+            </div>
+
+            <!-- Reservation Sidebar -->
+            <div class="mt-4 lg:mt-0 lg:row-span-3">
+                <div class="bg-white border border-gray-200 rounded-lg shadow-lg p-6 sticky top-24">
+                    <h2 class="sr-only">Información de reserva</h2>
+                    <p class="text-3xl text-gray-900 font-bold">RD$ @Model.Event.Price.ToString("N2") <span class="text-base font-normal text-gray-500">/ ticket</span></p>
+
+                    <div class="mt-6">
+                        <div class="flex items-center justify-between text-sm text-gray-600 mb-2">
+                            <span>Capacidad disponible:</span>
+                            <span class="font-medium">@Model.Event.AvailableCapacity tickets</span>
+                        </div>
+                    </div>
+
+                    <form method="post" class="mt-6">
+                        <div asp-validation-summary="ModelOnly" class="text-red-600 text-sm mb-4"></div>
+                        
+                        <div>
+                            <label asp-for="Reservation.NumberOfTickets" class="block text-sm font-medium text-gray-700">Cantidad de Tickets</label>
+                            <div class="mt-1">
+                                <input asp-for="Reservation.NumberOfTickets" type="number" min="1" max="10" class="shadow-sm focus:ring-brand-orange focus:border-brand-orange block w-full sm:text-sm border-gray-300 rounded-md" value="1" />
+                            </div>
+                            <span asp-validation-for="Reservation.NumberOfTickets" class="text-red-500 text-sm"></span>
+                        </div>
+
+                        <div class="mt-6">
+                            @if (User.Identity.IsAuthenticated)
+                            {
+                                @if (Model.Event.IsFull)
+                                {
+                                    <button type="button" disabled class="w-full bg-gray-300 border border-transparent rounded-md py-3 px-8 flex items-center justify-center text-base font-medium text-gray-500 cursor-not-allowed">
+                                        Agotado
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button type="submit" class="w-full bg-brand-orange border border-transparent rounded-md py-3 px-8 flex items-center justify-center text-base font-medium text-white hover:bg-brand-orange/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-orange">
+                                        Reservar Ahora
+                                    </button>
+                                }
+                            }
+                            else
+                            {
+                                <a asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="@Url.Page("/Events/Details", new { id = Model.Event.Id })" class="w-full bg-brand-orange border border-transparent rounded-md py-3 px-8 flex items-center justify-center text-base font-medium text-white hover:bg-brand-orange/90">
+                                    Inicia sesión para reservar
+                                </a>
+                            }
+                        </div>
+                        
+                        <p class="mt-4 text-center text-sm text-gray-500">No se te cobrará nada todavía.</p>
+                    </form>
+                </div>
+            </div>
+
+            <div class="py-10 lg:pt-6 lg:pb-16 lg:col-start-1 lg:col-span-2 lg:border-r lg:border-gray-200 lg:pr-8">
+                <!-- Description and details -->
+                <div>
+                    <h3 class="sr-only">Descripción</h3>
+                    <div class="space-y-6">
+                        <p class="text-base text-gray-900 whitespace-pre-line">@Model.Event.Description</p>
+                    </div>
+                </div>
+                
+                <div class="mt-10">
+                    <h3 class="text-sm font-medium text-gray-900">Categoría</h3>
+                    <div class="mt-4">
+                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-sm font-medium bg-orange-100 text-brand-orange">
+                            @Model.Event.Category
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

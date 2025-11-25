@@ -1,0 +1,45 @@
+@page "{id:int}"
+@model ticket_land.Pages.Admin.Events.DeleteModel
+@{
+    ViewData["Title"] = "Eliminar Evento";
+}
+
+<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="bg-white shadow sm:rounded-lg">
+        <div class="px-4 py-5 sm:p-6">
+            <h3 class="text-lg leading-6 font-medium text-gray-900">Eliminar Evento</h3>
+            <div class="mt-2 max-w-xl text-sm text-gray-500">
+                <p>¿Estás seguro de que deseas eliminar este evento? Esta acción no se puede deshacer.</p>
+            </div>
+            
+            <div class="mt-5 border-t border-gray-200 pt-5">
+                <dl class="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2">
+                    <div class="sm:col-span-1">
+                        <dt class="text-sm font-medium text-gray-500">Título</dt>
+                        <dd class="mt-1 text-sm text-gray-900">@Model.Event.Title</dd>
+                    </div>
+                    <div class="sm:col-span-1">
+                        <dt class="text-sm font-medium text-gray-500">Fecha</dt>
+                        <dd class="mt-1 text-sm text-gray-900">@Model.Event.Date.ToShortDateString()</dd>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <dt class="text-sm font-medium text-gray-500">Descripción</dt>
+                        <dd class="mt-1 text-sm text-gray-900">@Model.Event.Description</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <div class="mt-5">
+                <form method="post">
+                    <input type="hidden" asp-for="Event.Id" />
+                    <button type="submit" class="inline-flex items-center justify-center px-4 py-2 border border-transparent font-medium rounded-md text-red-700 bg-red-100 hover:bg-red-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:text-sm">
+                        Eliminar Evento
+                    </button>
+                    <a asp-page="./Index" class="ml-3 inline-flex items-center justify-center px-4 py-2 border border-gray-300 shadow-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-orange sm:text-sm">
+                        Cancelar
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
