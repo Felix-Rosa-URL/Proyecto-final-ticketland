@@ -34,12 +34,10 @@ namespace ticket_land.Pages.User
 
             var userId = user.Id;
 
-            // Total de reservas del usuario
             TotalReservations = await _context.Reservations
                 .Where(r => r.UserId == userId)
                 .CountAsync();
 
-            // Eventos próximos (reservas confirmadas con eventos futuros)
             UpcomingEvents = await _context.Reservations
                 .Include(r => r.Event)
                 .Where(r => r.UserId == userId &&
@@ -47,12 +45,10 @@ namespace ticket_land.Pages.User
                            r.Event!.Date >= DateTime.SpecifyKind(DateTime.UtcNow.Date, DateTimeKind.Utc))
                 .CountAsync();
 
-            // Total gastado (reservas confirmadas)
             TotalSpent = await _context.Reservations
                 .Where(r => r.UserId == userId && r.Status == ReservationStatus.Confirmed)
                 .SumAsync(r => r.TotalPrice);
 
-            // Últimas 5 reservas
             RecentReservations = await _context.Reservations
                 .Include(r => r.Event)
                 .Where(r => r.UserId == userId)

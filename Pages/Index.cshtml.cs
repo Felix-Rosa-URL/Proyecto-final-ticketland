@@ -40,7 +40,6 @@ namespace ticket_land.Pages
 
         public async Task OnGetAsync()
         {
-            // Get all unique categories
             Categories = await _context.Events
                 .Where(e => !string.IsNullOrEmpty(e.Category))
                 .Select(e => e.Category!)
@@ -48,30 +47,22 @@ namespace ticket_land.Pages
                 .OrderBy(c => c)
                 .ToListAsync();
 
-            // Use UTC for all date comparisons to match PostgreSQL timestamp with time zone
             var today = DateTime.UtcNow.Date;
+            var query = _context.Events.Where(e => e.Date >= today).AsQueryable();
 
-            // Start with all future events
-            var query = _context.Events
-                .Where(e => e.Date >= today)
-                .AsQueryable();
-
-            // Apply search filter
             if (!string.IsNullOrWhiteSpace(SearchTerm))
             {
                 query = query.Where(e =>
-                    e.Title.Contains(SearchTerm) ||
-                    e.Description.Contains(SearchTerm) ||
-                    e.Location.Contains(SearchTerm));
+                    (e.Title != null && e.Title.Contains(SearchTerm)) ||
+                    (e.Description != null && e.Description.Contains(SearchTerm)) ||
+                    (e.Location != null && e.Location.Contains(SearchTerm)));
             }
 
-            // Apply category filter
             if (!string.IsNullOrWhiteSpace(Category))
             {
                 query = query.Where(e => e.Category == Category);
             }
 
-            // Apply price range filters
             if (MinPrice.HasValue)
             {
                 query = query.Where(e => e.Price >= MinPrice.Value);
@@ -82,7 +73,6 @@ namespace ticket_land.Pages
                 query = query.Where(e => e.Price <= MaxPrice.Value);
             }
 
-            // Apply date range filters with UTC conversion
             if (StartDate.HasValue)
             {
                 var startDateUtc = StartDate.Value.ToUniversalTime();
@@ -95,10 +85,7 @@ namespace ticket_land.Pages
                 query = query.Where(e => e.Date <= endDateUtc);
             }
 
-            // Execute query and order by date
-            Events = await query
-                .OrderBy(e => e.Date)
-                .ToListAsync();
+            Events = await query.OrderBy(e => e.Date).ToListAsync();
         }
     }
 }
