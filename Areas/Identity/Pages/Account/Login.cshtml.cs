@@ -17,6 +17,10 @@ namespace ticket_land.Areas.Identity.Pages.Account
             _signInManager = signInManager;
             _userManager = userManager;
             _logger = logger;
+            Input = new InputModel();
+            ExternalLogins = new List<AuthenticationScheme>();
+            ReturnUrl = string.Empty;
+            ErrorMessage = string.Empty;
         }
 
         [BindProperty]
@@ -76,32 +80,20 @@ namespace ticket_land.Areas.Identity.Pages.Account
 
             if (ModelState.IsValid)
             {
-                var result = await _signInManager.PasswordSignInAsync(Input.Email, Input.Password, Input.RememberMe, lockoutOnFailure: false);
+                var result = await _signInManager.PasswordSignInAsync(Input.Email!, Input.Password!, Input.RememberMe, lockoutOnFailure: false);
                 if (result.Succeeded)
                 {
                     _logger.LogInformation("User logged in.");
-
-                    // Redirigir al Dashboard si es Admin
-                    var user = await _userManager.FindByEmailAsync(Input.Email);
+                    var user = await _userManager.FindByEmailAsync(Input.Email!);
                     if (user != null && await _userManager.IsInRoleAsync(user, "Admin"))
                     {
                         TempData["SuccessMessage"] = "¡Bienvenido de nuevo, Admin!";
                         return RedirectToPage("/Admin/Dashboard");
                     }
-
                     TempData["SuccessMessage"] = "¡Inicio de sesión exitoso!";
                     return LocalRedirect(returnUrl);
                 }
-                if (result.RequiresTwoFactor)
-                {
-                    return RedirectToPage("./LoginWith2fa", new { ReturnUrl = returnUrl, RememberMe = Input.RememberMe });
-                }
-                if (result.IsLockedOut)
-                {
-                    _logger.LogWarning("User account locked out.");
-                    return RedirectToPage("./Lockout");
-                }
-                else
+                if (!result.Succeeded)
                 {
                     ModelState.AddModelError(string.Empty, "Intento de inicio de sesión inválido.");
                     return Page();

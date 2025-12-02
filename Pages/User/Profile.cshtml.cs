@@ -20,7 +20,6 @@ namespace ticket_land.Pages.User
             _signInManager = signInManager;
         }
 
-        public string Username { get; set; } = string.Empty;
         public string Email { get; set; } = string.Empty;
         public string FullName { get; set; } = string.Empty;
 
@@ -34,10 +33,6 @@ namespace ticket_land.Pages.User
         {
             [Display(Name = "Nombre completo")]
             public string? FullName { get; set; }
-
-            [Phone]
-            [Display(Name = "Número de teléfono")]
-            public string? PhoneNumber { get; set; }
 
             [Required]
             [DataType(DataType.Password)]
@@ -61,65 +56,15 @@ namespace ticket_land.Pages.User
             var user = await _userManager.GetUserAsync(User);
             if (user == null)
             {
-                return NotFound($"Unable to load user with ID '{_userManager.GetUserId(User)}'.");
+                return NotFound();
             }
-
-            Username = user.UserName ?? string.Empty;
             Email = user.Email ?? string.Empty;
             FullName = User.FindFirst("FullName")?.Value ?? string.Empty;
-
             Input = new InputModel
             {
-                PhoneNumber = user.PhoneNumber,
                 FullName = User.FindFirst("FullName")?.Value
             };
-
             return Page();
-        }
-
-        public async Task<IActionResult> OnPostAsync()
-        {
-            var user = await _userManager.GetUserAsync(User);
-            if (user == null)
-            {
-                return NotFound($"Unable to load user with ID '{_userManager.GetUserId(User)}'.");
-            }
-
-            if (!ModelState.IsValid)
-            {
-                await LoadAsync(user);
-                return Page();
-            }
-
-            var phoneNumber = await _userManager.GetPhoneNumberAsync(user);
-            if (Input.PhoneNumber != phoneNumber)
-            {
-                var setPhoneResult = await _userManager.SetPhoneNumberAsync(user, Input.PhoneNumber);
-                if (!setPhoneResult.Succeeded)
-                {
-                    StatusMessage = "Error inesperado al intentar actualizar el número de teléfono.";
-                    return RedirectToPage();
-                }
-            }
-
-            var currentFullName = User.FindFirst("FullName")?.Value;
-            if (Input.FullName != currentFullName)
-            {
-                var claims = await _userManager.GetClaimsAsync(user);
-                var fullNameClaim = claims.FirstOrDefault(c => c.Type == "FullName");
-                if (fullNameClaim != null)
-                {
-                    await _userManager.RemoveClaimAsync(user, fullNameClaim);
-                }
-                if (!string.IsNullOrEmpty(Input.FullName))
-                {
-                    await _userManager.AddClaimAsync(user, new System.Security.Claims.Claim("FullName", Input.FullName));
-                }
-            }
-
-            await _signInManager.RefreshSignInAsync(user);
-            TempData["SuccessMessage"] = "Tu perfil ha sido actualizado";
-            return RedirectToPage();
         }
 
         public async Task<IActionResult> OnPostChangePasswordAsync()
@@ -132,7 +77,13 @@ namespace ticket_land.Pages.User
 
             if (!ModelState.IsValid)
             {
-                await LoadAsync(user);
+                return Page();
+            }
+
+            var passwordValid = await _userManager.CheckPasswordAsync(user, Input.OldPassword);
+            if (!passwordValid)
+            {
+                ModelState.AddModelError("Input.OldPassword", "La contraseña actual es incorrecta.");
                 return Page();
             }
 
@@ -143,7 +94,6 @@ namespace ticket_land.Pages.User
                 {
                     ModelState.AddModelError(string.Empty, error.Description);
                 }
-                await LoadAsync(user);
                 return Page();
             }
 
@@ -163,7 +113,13 @@ namespace ticket_land.Pages.User
 
             if (!ModelState.IsValid)
             {
-                await LoadAsync(user);
+                return Page();
+            }
+
+            var passwordValid = await _userManager.CheckPasswordAsync(user, Input.OldPassword);
+            if (!passwordValid)
+            {
+                ModelState.AddModelError("Input.OldPassword", "La contraseña actual es incorrecta.");
                 return Page();
             }
 
@@ -186,23 +142,6 @@ namespace ticket_land.Pages.User
             StatusMessage = "Tu nombre ha sido actualizado.";
 
             return RedirectToPage();
-        }
-
-        private async Task LoadAsync(IdentityUser user)
-        {
-            var userName = await _userManager.GetUserNameAsync(user);
-            var email = await _userManager.GetEmailAsync(user);
-            var phoneNumber = await _userManager.GetPhoneNumberAsync(user);
-
-            Username = userName ?? string.Empty;
-            Email = email ?? string.Empty;
-            FullName = User.FindFirst("FullName")?.Value ?? string.Empty;
-
-            Input = new InputModel
-            {
-                PhoneNumber = phoneNumber,
-                FullName = User.FindFirst("FullName")?.Value
-            };
         }
     }
 }
