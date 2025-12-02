@@ -5,22 +5,21 @@
 <ul class="flex space-x-4 items-center">
 @if (SignInManager.IsSignedIn(User))
 {
-    @if (User.IsInRole("Admin"))
-    {
-        <li>
-            <a class="text-brand-orange font-bold hover:text-orange-700 transition-colors mr-4" asp-area="" asp-page="/Admin/Dashboard">Panel Admin</a>
-        </li>
-    }
-    <li>
-        <a class="text-gray-700 hover:text-brand-orange font-medium transition-colors" asp-area="" asp-page="/Reservations/MyReservations">Mis Reservas</a>
-    </li>
-    <li>
-        <a class="text-gray-700 hover:text-brand-orange font-medium transition-colors" asp-area="Identity" asp-page="/Account/Manage/Index" title="Administrar">¡Hola @User.Identity?.Name!</a>
-    </li>
-    <li>
-        <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/Index", new { area = "" })">
-            <button type="submit" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium rounded-md transition-colors">Cerrar Sesión</button>
-        </form>
+    var dashboardPage = User.IsInRole("Admin") ? "/Admin/Dashboard" : "/User/Dashboard";
+    var dashboardText = User.IsInRole("Admin") ? "Panel Admin" : "Dashboard";
+    <li class="relative">
+        <button id="userMenuButton" class="flex items-center text-gray-700 hover:text-brand-orange font-medium transition-colors p-2 rounded-full hover:bg-gray-100">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+            </svg>
+        </button>
+        <div id="userMenu" class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg z-10 hidden border">
+            <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" asp-area="" asp-page="@dashboardPage">@dashboardText</a>
+            <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" asp-area="" asp-page="/Reservations/MyReservations">Mis Reservas</a>
+            <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/Index", new { area = "" })">
+                <button type="submit" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Cerrar Sesión</button>
+            </form>
+        </div>
     </li>
 }
 else
@@ -33,3 +32,19 @@ else
     </li>
 }
 </ul>
+
+<script>
+document.getElementById('userMenuButton').addEventListener('click', function() {
+    var menu = document.getElementById('userMenu');
+    menu.classList.toggle('hidden');
+});
+
+// Close the dropdown when clicking outside
+document.addEventListener('click', function(event) {
+    var button = document.getElementById('userMenuButton');
+    var menu = document.getElementById('userMenu');
+    if (!button.contains(event.target) && !menu.contains(event.target)) {
+        menu.classList.add('hidden');
+    }
+});
+</script>

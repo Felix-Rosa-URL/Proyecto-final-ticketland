@@ -54,8 +54,18 @@ namespace ticket_land.Data
             builder.Entity<ticket_land.Models.Event>()
                 .HasIndex(e => e.Category);
 
+            // Configurar tipos de columna para fechas (PostgreSQL timestamp with time zone)
+            builder.Entity<ticket_land.Models.Event>()
+                .Property(e => e.Date)
+                .HasColumnType("timestamp with time zone");
+
+            builder.Entity<ticket_land.Models.Event>()
+                .Property(e => e.CreatedAt)
+                .HasColumnType("timestamp with time zone");
+
             builder.Entity<ticket_land.Models.Reservation>()
-                .HasIndex(r => r.Status);
+                .Property(r => r.ReservationDate)
+                .HasColumnType("timestamp with time zone");
         }
     }
 }

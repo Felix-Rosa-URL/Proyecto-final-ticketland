@@ -34,8 +34,7 @@
             </a>
             <div class="hidden md:flex space-x-10 items-center">
                 <a class="text-gray-700 hover:text-brand-orange font-semibold transition-colors text-lg" asp-area="" asp-page="/Index">Inicio</a>
-                <a class="text-gray-700 hover:text-brand-orange font-semibold transition-colors text-lg" href="#events">Eventos</a>
-                <a class="text-gray-700 hover:text-brand-orange font-semibold transition-colors text-lg" href="#">Reservas</a>
+                <a class="text-gray-700 hover:text-brand-orange font-semibold transition-colors text-lg" asp-area="" asp-page="/Events/Index">Eventos</a>
                 <partial name="_LoginPartial" />
             </div>
             <!-- Mobile menu button -->
@@ -48,6 +47,42 @@
     </header>
 
     <main role="main" class="flex-grow">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="container mx-auto px-6 py-4">
+                <div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 rounded-lg shadow-md flex items-center justify-between" role="alert">
+                    <div class="flex items-center">
+                        <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <p class="font-semibold">@TempData["SuccessMessage"]</p>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-green-700 hover:text-green-900">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="container mx-auto px-6 py-4">
+                <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded-lg shadow-md flex items-center justify-between" role="alert">
+                    <div class="flex items-center">
+                        <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <p class="font-semibold">@TempData["ErrorMessage"]</p>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-red-700 hover:text-red-900">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        }
         @RenderBody()
     </main>
 

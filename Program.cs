@@ -52,19 +52,19 @@ namespace ticket_land
                 try
                 {
                     var context = services.GetRequiredService<ApplicationDbContext>();
-                    // Console.WriteLine("Aplicando migraciones...");
-                    // context.Database.Migrate(); 
-                    // Console.WriteLine("Migraciones aplicadas correctamente.");
+                    Console.WriteLine("Aplicando migraciones...");
+                    context.Database.Migrate();
+                    Console.WriteLine("Migraciones aplicadas correctamente.");
 
-                    // Console.WriteLine("Sembrando base de datos...");
-                    // var seedTask = DbSeeder.SeedRolesAndAdminAsync(services);
-                    // seedTask.Wait();
-                    // if (seedTask.IsFaulted)
-                    // {
-                    //    Console.WriteLine($"Error en seeding: {seedTask.Exception}");
-                    // }
-                    // Console.WriteLine("Base de datos sembrada correctamente.");
-                    
+                    Console.WriteLine("Sembrando base de datos...");
+                    var seedTask = DbSeeder.SeedRolesAndAdminAsync(services);
+                    seedTask.Wait();
+                    if (seedTask.IsFaulted)
+                    {
+                       Console.WriteLine($"Error en seeding: {seedTask.Exception}");
+                    }
+                    Console.WriteLine("Base de datos sembrada correctamente.");
+
                     var userCount = context.Users.Count();
                     Console.WriteLine($"Usuarios actuales en BD: {userCount}");
                 }

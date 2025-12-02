@@ -331,8 +331,6 @@ namespace ticket_land.Migrations
 
                     b.HasIndex("EventId");
 
-                    b.HasIndex("Status");
-
                     b.HasIndex("UserId");
 
                     b.ToTable("Reservations");

@@ -16,4 +16,11 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.11" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Remove="TicketLand.Tests/**" />
+    <Content Remove="TicketLand.Tests/**" />
+    <EmbeddedResource Remove="TicketLand.Tests/**" />
+    <None Remove="TicketLand.Tests/**" />
+  </ItemGroup>
+
 </Project>

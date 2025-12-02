@@ -43,8 +43,15 @@ namespace ticket_land.Areas.Identity.Pages.Account
             public bool RememberMe { get; set; }
         }
 
-        public async Task OnGetAsync(string returnUrl = null)
+        public async Task<IActionResult> OnGetAsync(string returnUrl = null)
         {
+            if (_signInManager.IsSignedIn(User))
+            {
+                var user = await _userManager.GetUserAsync(User);
+                var dashboard = user != null && await _userManager.IsInRoleAsync(user, "Admin") ? "/Admin/Dashboard" : "/User/Dashboard";
+                return Redirect(dashboard);
+            }
+
             if (!string.IsNullOrEmpty(ErrorMessage))
             {
                 ModelState.AddModelError(string.Empty, ErrorMessage);
@@ -57,6 +64,8 @@ namespace ticket_land.Areas.Identity.Pages.Account
             ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
 
             ReturnUrl = returnUrl;
+
+            return Page();
         }
 
         public async Task<IActionResult> OnPostAsync(string returnUrl = null)
@@ -71,14 +80,16 @@ namespace ticket_land.Areas.Identity.Pages.Account
                 if (result.Succeeded)
                 {
                     _logger.LogInformation("User logged in.");
-                    
+
                     // Redirigir al Dashboard si es Admin
                     var user = await _userManager.FindByEmailAsync(Input.Email);
                     if (user != null && await _userManager.IsInRoleAsync(user, "Admin"))
                     {
+                        TempData["SuccessMessage"] = "¡Bienvenido de nuevo, Admin!";
                         return RedirectToPage("/Admin/Dashboard");
                     }
 
+                    TempData["SuccessMessage"] = "¡Inicio de sesión exitoso!";
                     return LocalRedirect(returnUrl);
                 }
                 if (result.RequiresTwoFactor)

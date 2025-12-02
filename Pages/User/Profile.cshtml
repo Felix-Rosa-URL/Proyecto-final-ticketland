@@ -1,0 +1,238 @@
+@page
+@model ticket_land.Pages.User.ProfileModel
+@{
+    ViewData["Title"] = "Mi Perfil";
+    Layout = "_LayoutAuthenticated";
+}
+
+<div class="w-full px-2 sm:px-4 lg:px-6 py-8">
+<div class="w-full px-4 sm:px-6 lg:px-8 py-8">
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- User Info Card -->
+        <div class="bg-white overflow-hidden shadow rounded-lg">
+            <div class="px-4 py-5 sm:p-6">
+                <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Información de la Cuenta</h3>
+                <dl class="space-y-3">
+                    <div>
+                        <dt class="text-sm font-medium text-gray-500">Nombre Completo</dt>
+                        <dd class="mt-1 text-sm text-gray-900">@Model.FullName</dd>
+                    </div>
+                    <div>
+                        <dt class="text-sm font-medium text-gray-500">Correo electrónico</dt>
+                        <dd class="mt-1 text-sm text-gray-900">@Model.Email</dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+
+        <!-- Update Info Card -->
+        <div class="bg-white overflow-hidden shadow rounded-lg">
+            <div class="px-4 py-5 sm:p-6">
+                <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Actualizar Información</h3>
+                <form method="post">
+                    <div class="space-y-4">
+                        <div>
+                            <label asp-for="Input.FullName" class="block text-sm font-medium text-gray-700">Nombre completo</label>
+                            <div class="mt-1">
+                                <input asp-for="Input.FullName" class="appearance-none block w-full px-3 py-2 border-2 border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-brand-orange focus:border-brand-orange sm:text-sm bg-white" placeholder="Ingrese su nombre completo" />
+                                <span asp-validation-for="Input.FullName" class="text-red-500 text-sm"></span>
+                            </div>
+                        </div>
+                        <div>
+                            <label asp-for="Input.PhoneNumber" class="block text-sm font-medium text-gray-700">Número de teléfono</label>
+                            <div class="mt-1">
+                                <input asp-for="Input.PhoneNumber" class="appearance-none block w-full px-3 py-2 border-2 border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-brand-orange focus:border-brand-orange sm:text-sm bg-white" placeholder="(809) 555-1234" />
+                                <span asp-validation-for="Input.PhoneNumber" class="text-red-500 text-sm"></span>
+                            </div>
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="submit" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-brand-orange hover:bg-brand-orange/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-orange">
+                                Guardar Cambios
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Account Statistics Card -->
+        <div class="bg-white overflow-hidden shadow rounded-lg">
+            <div class="px-4 py-5 sm:p-6">
+                <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Estadísticas de Cuenta</h3>
+                <div class="grid grid-cols-1 gap-4">
+                    <div class="bg-gray-50 overflow-hidden shadow rounded-lg">
+                        <div class="px-4 py-5 sm:p-6">
+                            <dt class="text-sm font-medium text-gray-500 truncate">Miembro desde</dt>
+                            <dd class="mt-1 text-2xl font-semibold text-gray-900">@DateTime.Now.Year</dd>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 overflow-hidden shadow rounded-lg">
+                        <div class="px-4 py-5 sm:p-6">
+                            <dt class="text-sm font-medium text-gray-500 truncate">Cuenta verificada</dt>
+                            <dd class="mt-1 text-2xl font-semibold text-green-600">
+                                <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </dd>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Security Card -->
+        <div class="bg-white overflow-hidden shadow rounded-lg sm:col-span-2 lg:col-span-3">
+            <div class="px-4 py-5 sm:p-6">
+                <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Seguridad</h3>
+                <p class="text-sm text-gray-500 mb-4">Gestiona la seguridad de tu cuenta</p>
+                <div class="space-y-3">
+                    <button type="button" id="openNameModalBtn" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-orange">
+                        <svg class="-ml-1 mr-2 h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                        </svg>
+                        Cambiar Nombre
+                    </button>
+                    <button type="button" id="openModalBtn" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-orange">
+                        <svg class="-ml-1 mr-2 h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+                        </svg>
+                        Cambiar Contraseña
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Name Change Modal -->
+<div id="nameModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden z-50">
+    <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+        <div class="mt-3">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg leading-6 font-medium text-gray-900">Cambiar Nombre</h3>
+                <button type="button" id="closeNameModalBtn" class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <form method="post" asp-page-handler="ChangeName" class="space-y-4">
+                <div>
+                    <label asp-for="Input.FullName" class="block text-sm font-medium text-gray-700">Nombre completo</label>
+                    <div class="mt-1">
+                        <input asp-for="Input.FullName" class="appearance-none block w-full px-3 py-2 border-2 border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-brand-orange focus:border-brand-orange sm:text-sm bg-white" placeholder="Ingrese su nombre completo" />
+                        <span asp-validation-for="Input.FullName" class="text-red-500 text-sm"></span>
+                    </div>
+                </div>
+                <div class="flex justify-end space-x-3">
+                    <button type="button" id="cancelNameBtn" class="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-orange">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-brand-orange hover:bg-brand-orange/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-orange">
+                        Cambiar Nombre
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div id="passwordModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden z-50">
+    <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+        <div class="mt-3">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg leading-6 font-medium text-gray-900">Cambiar Contraseña</h3>
+                <button type="button" id="closeModalBtn" class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <form method="post" asp-page-handler="ChangePassword" class="space-y-4">
+                <div>
+                    <label asp-for="Input.OldPassword" class="block text-sm font-medium text-gray-700">Contraseña actual</label>
+                    <div class="mt-1">
+                        <input asp-for="Input.OldPassword" type="password" placeholder="Ingrese su contraseña actual" class="appearance-none block w-full px-3 py-2 border-2 border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-brand-orange focus:border-brand-orange sm:text-sm bg-white" />
+                        <span asp-validation-for="Input.OldPassword" class="text-red-500 text-sm"></span>
+                    </div>
+                </div>
+                <div>
+                    <label asp-for="Input.NewPassword" class="block text-sm font-medium text-gray-700">Nueva contraseña</label>
+                    <div class="mt-1">
+                        <input asp-for="Input.NewPassword" type="password" placeholder="Ingrese su nueva contraseña" class="appearance-none block w-full px-3 py-2 border-2 border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-brand-orange focus:border-brand-orange sm:text-sm bg-white" />
+                        <span asp-validation-for="Input.NewPassword" class="text-red-500 text-sm"></span>
+                    </div>
+                </div>
+                <div>
+                    <label asp-for="Input.ConfirmPassword" class="block text-sm font-medium text-gray-700">Confirmar nueva contraseña</label>
+                    <div class="mt-1">
+                        <input asp-for="Input.ConfirmPassword" type="password" placeholder="Confirme su nueva contraseña" class="appearance-none block w-full px-3 py-2 border-2 border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-brand-orange focus:border-brand-orange sm:text-sm bg-white" />
+                        <span asp-validation-for="Input.ConfirmPassword" class="text-red-500 text-sm"></span>
+                    </div>
+                </div>
+                <div class="flex justify-end space-x-3">
+                    <button type="button" id="cancelBtn" class="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-orange">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-brand-orange hover:bg-brand-orange/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-orange">
+                        Cambiar Contraseña
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        // Name Modal
+        const nameModal = document.getElementById('nameModal');
+        const openNameModalBtn = document.getElementById('openNameModalBtn');
+        const closeNameModalBtn = document.getElementById('closeNameModalBtn');
+        const cancelNameBtn = document.getElementById('cancelNameBtn');
+
+        openNameModalBtn.addEventListener('click', () => {
+            nameModal.classList.remove('hidden');
+        });
+
+        closeNameModalBtn.addEventListener('click', () => {
+            nameModal.classList.add('hidden');
+        });
+
+        cancelNameBtn.addEventListener('click', () => {
+            nameModal.classList.add('hidden');
+        });
+
+        nameModal.addEventListener('click', (e) => {
+            if (e.target === nameModal) {
+                nameModal.classList.add('hidden');
+            }
+        });
+
+        // Password Modal
+        const modal = document.getElementById('passwordModal');
+        const openModalBtn = document.getElementById('openModalBtn');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const cancelBtn = document.getElementById('cancelBtn');
+
+        openModalBtn.addEventListener('click', () => {
+            modal.classList.remove('hidden');
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            modal.classList.add('hidden');
+        });
+
+        cancelBtn.addEventListener('click', () => {
+            modal.classList.add('hidden');
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.add('hidden');
+            }
+        });
+    </script>
+}

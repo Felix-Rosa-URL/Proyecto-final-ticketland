@@ -279,11 +279,6 @@ namespace ticket_land.Migrations
                 column: "EventId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Reservations_Status",
-                table: "Reservations",
-                column: "Status");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_Reservations_UserId",
                 table: "Reservations",
                 column: "UserId");

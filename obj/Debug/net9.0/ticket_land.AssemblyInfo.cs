@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ticket_land")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1c764b7597c26f2e61641cee59bdde4c32473944")]
 [assembly: System.Reflection.AssemblyProductAttribute("ticket_land")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ticket_land")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

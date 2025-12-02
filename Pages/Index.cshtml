@@ -1,4 +1,4 @@
-﻿@page
+@page
 @model IndexModel
 @{
     ViewData["Title"] = "Inicio";
@@ -27,11 +27,6 @@
                                 Ver Eventos
                             </a>
                         </div>
-                        <div class="mt-3 sm:mt-0 sm:ml-3">
-                            <a href="#" class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-brand-orange bg-orange-100 hover:bg-orange-200 md:py-4 md:text-lg transition-colors">
-                                Saber Más
-                            </a>
-                        </div>
                     </div>
                 </div>
             </main>
@@ -42,162 +37,224 @@
     </div>
 </div>
 
-<!-- Featured Events Section -->
-<div id="events" class="bg-gray-50 py-12">
+<!-- Search and Filter Section -->
+<div id="events" class="bg-white py-8 border-b border-gray-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center">
+        <form method="get" class="space-y-4">
+            <!-- Search Bar -->
+            <div class="flex flex-col md:flex-row gap-4">
+                <div class="flex-1">
+                    <label for="SearchTerm" class="block text-sm font-medium text-gray-700 mb-1">Buscar eventos</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <svg class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                        </div>
+                        <input type="text" name="SearchTerm" value="@Model.SearchTerm" class="pl-10 block w-full border-gray-300 rounded-md shadow-sm focus:ring-brand-orange focus:border-brand-orange sm:text-sm" placeholder="Buscar por título, descripción o ubicación..." />
+                    </div>
+                </div>
+                <div class="flex items-end">
+                    <button type="submit" class="w-full md:w-auto inline-flex justify-center items-center px-6 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-brand-orange hover:bg-brand-orange/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-orange">
+                        <svg class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        Buscar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <details class="group">
+                <summary class="cursor-pointer list-none flex items-center text-sm font-medium text-gray-700 hover:text-brand-orange">
+                    <svg class="h-5 w-5 mr-2 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                    Filtros avanzados
+                </summary>
+
+                <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    <!-- Category Filter -->
+                    <div>
+                        <label for="Category" class="block text-sm font-medium text-gray-700 mb-1">Categoría</label>
+                        <select name="Category" class="block w-full border-gray-300 rounded-md shadow-sm focus:ring-brand-orange focus:border-brand-orange sm:text-sm">
+                            <option value="">Todas las categorías</option>
+                            @foreach (var cat in Model.Categories)
+                            {
+                                <option value="@cat" selected="@(Model.Category == cat)">@cat</option>
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Price Range -->
+                    <div>
+                        <label for="MinPrice" class="block text-sm font-medium text-gray-700 mb-1">Precio mínimo</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-500 text-sm">RD$</span>
+                            <input type="number" name="MinPrice" value="@Model.MinPrice" step="0.01" class="pl-12 block w-full border-gray-300 rounded-md shadow-sm focus:ring-brand-orange focus:border-brand-orange sm:text-sm" placeholder="0.00" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="MaxPrice" class="block text-sm font-medium text-gray-700 mb-1">Precio máximo</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-500 text-sm">RD$</span>
+                            <input type="number" name="MaxPrice" value="@Model.MaxPrice" step="0.01" class="pl-12 block w-full border-gray-300 rounded-md shadow-sm focus:ring-brand-orange focus:border-brand-orange sm:text-sm" placeholder="1000.00" />
+                        </div>
+                    </div>
+
+                    <!-- Date Range -->
+                    <div>
+                        <label for="StartDate" class="block text-sm font-medium text-gray-700 mb-1">Desde</label>
+                        <input type="date" name="StartDate" value="@Model.StartDate?.ToString("yyyy-MM-dd")" class="block w-full border-gray-300 rounded-md shadow-sm focus:ring-brand-orange focus:border-brand-orange sm:text-sm" />
+                    </div>
+
+                    <div>
+                        <label for="EndDate" class="block text-sm font-medium text-gray-700 mb-1">Hasta</label>
+                        <input type="date" name="EndDate" value="@Model.EndDate?.ToString("yyyy-MM-dd")" class="block w-full border-gray-300 rounded-md shadow-sm focus:ring-brand-orange focus:border-brand-orange sm:text-sm" />
+                    </div>
+
+                    <!-- Clear Filters -->
+                    <div class="flex items-end">
+                        <a href="/" class="w-full text-center inline-flex justify-center items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-orange">
+                            Limpiar filtros
+                        </a>
+                    </div>
+                </div>
+            </details>
+        </form>
+
+        @if (!string.IsNullOrEmpty(Model.SearchTerm) || !string.IsNullOrEmpty(Model.Category) || Model.MinPrice.HasValue || Model.MaxPrice.HasValue)
+        {
+            <div class="mt-4 flex items-center text-sm text-gray-600">
+                <span class="font-medium mr-2">Filtros activos:</span>
+                <div class="flex flex-wrap gap-2">
+                    @if (!string.IsNullOrEmpty(Model.SearchTerm))
+                    {
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-orange text-white">
+                            Búsqueda: @Model.SearchTerm
+                        </span>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.Category))
+                    {
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-yellow text-white">
+                            @Model.Category
+                        </span>
+                    }
+                    @if (Model.MinPrice.HasValue || Model.MaxPrice.HasValue)
+                    {
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                            Precio: RD$ @(Model.MinPrice ?? 0) - RD$ @(Model.MaxPrice?.ToString() ?? "∞")
+                        </span>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Events Grid -->
+<div class="bg-gray-50 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
             <h2 class="text-base text-brand-orange font-semibold tracking-wide uppercase">Próximamente</h2>
             <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-                Eventos Destacados
+                Eventos Disponibles
             </p>
             <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
-                Descubre nuestra lista seleccionada de los mejores eventos de esta semana.
+                @if (Model.Events.Count > 0)
+                {
+                    <text>Mostrando @Model.Events.Count evento(s)</text>
+                }
+                else
+                {
+                    <text>No se encontraron eventos</text>
+                }
             </p>
         </div>
 
-        <div class="mt-10">
-            <div class="grid grid-cols-1 gap-y-10 sm:grid-cols-2 gap-x-6 lg:grid-cols-3 xl:gap-x-8">
-                <!-- Event 1 -->
-                <div class="group relative bg-gradient-to-br from-white/80 to-orange-50/50 backdrop-blur-sm rounded-2xl shadow-sm hover:shadow-lg transition-shadow overflow-hidden">
-                    <div class="w-full min-h-80 bg-gray-200 aspect-w-1 aspect-h-1 rounded-t-2xl overflow-hidden group-hover:opacity-75 lg:h-80 lg:aspect-none">
-                        <img src="~/images/tech_workshop.png" alt="Tech Workshop" class="w-full h-full object-center object-cover lg:w-full lg:h-full">
-                    </div>
-                    <div class="p-6">
-                        <div class="flex justify-between">
-                            <div>
-                                <h3 class="text-lg font-bold text-gray-900">
-                                    <a href="#">
-                                        <span aria-hidden="true" class="absolute inset-0"></span>
-                                        Taller de Tecnología
+        @if (Model.Events.Count > 0)
+        {
+            <div class="space-y-6">
+                @foreach (var evt in Model.Events)
+                {
+                    <div class="flex items-center space-x-4 p-6 bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <div class="flex-shrink-0 w-24 h-24 bg-gray-200 rounded-lg overflow-hidden">
+                            @if (!string.IsNullOrEmpty(evt.ImageUrl))
+                            {
+                                <img src="@evt.ImageUrl" alt="@evt.Title" class="w-full h-full object-center object-cover">
+                            }
+                            else
+                            {
+                                <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-brand-orange to-brand-yellow">
+                                    <svg class="h-12 w-12 text-white opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                    </svg>
+                                </div>
+                            }
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="text-xl font-bold text-gray-900">
+                                <a href="/Events/Details/@evt.Id" class="hover:text-brand-orange">
+                                    <span aria-hidden="true" class="absolute inset-0"></span>
+                                    @evt.Title
+                                </a>
+                            </h3>
+                            <p class="mt-1 text-sm text-gray-500">@evt.Location</p>
+                            @if (!string.IsNullOrEmpty(evt.Category))
+                            {
+                                <span class="mt-2 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-orange/10 text-brand-orange">
+                                    @evt.Category
+                                </span>
+                            }
+                            <p class="mt-2 text-sm text-gray-600 line-clamp-2">@evt.Description</p>
+                            <div class="mt-4 flex items-center justify-between">
+                                <div class="flex items-center space-x-6 text-sm text-gray-500">
+                                    <div class="flex items-center">
+                                        <svg class="flex-shrink-0 mr-1.5 h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                        </svg>
+                                        @evt.Date.ToString("dd MMM, yyyy") a las @evt.Time.ToString(@"hh\:mm")
+                                    </div>
+                                    @if (evt.IsFull)
+                                    {
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                                            Lleno
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-green-600 font-medium">
+                                            @(evt.MaxCapacity - evt.CurrentReservations) disponibles
+                                        </span>
+                                    }
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-2xl font-bold text-brand-orange">RD$ @evt.Price.ToString("N0")</p>
+                                    <a href="/Events/Details/@evt.Id" class="inline-flex items-center mt-2 px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-brand-orange hover:bg-orange-600">
+                                        Ver Detalles
                                     </a>
-                                </h3>
-                                <p class="mt-1 text-sm text-gray-500">Centro de Innovación</p>
+                                </div>
                             </div>
-                            <p class="text-lg font-medium text-brand-orange">$50</p>
-                        </div>
-                        <p class="mt-2 text-sm text-gray-500">Aprende lo último en IA y computación en la nube.</p>
-                        <div class="mt-4 flex items-center text-sm text-gray-500">
-                            <svg class="flex-shrink-0 mr-1.5 h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                            </svg>
-                            25 Nov, 2025
                         </div>
                     </div>
-                </div>
-
-                <!-- Event 2 -->
-                <div class="group relative bg-gradient-to-br from-white/80 to-orange-50/50 backdrop-blur-sm rounded-2xl shadow-sm hover:shadow-lg transition-shadow overflow-hidden">
-                    <div class="w-full min-h-80 bg-gray-200 aspect-w-1 aspect-h-1 rounded-t-2xl overflow-hidden group-hover:opacity-75 lg:h-80 lg:aspect-none">
-                        <img src="~/images/theater_play.png" alt="Theater Play" class="w-full h-full object-center object-cover lg:w-full lg:h-full">
-                    </div>
-                    <div class="p-6">
-                        <div class="flex justify-between">
-                            <div>
-                                <h3 class="text-lg font-bold text-gray-900">
-                                    <a href="#">
-                                        <span aria-hidden="true" class="absolute inset-0"></span>
-                                        Función de Teatro
-                                    </a>
-                                </h3>
-                                <p class="mt-1 text-sm text-gray-500">Teatro Nacional</p>
-                            </div>
-                            <p class="text-lg font-medium text-brand-orange">$30</p>
-                        </div>
-                        <p class="mt-2 text-sm text-gray-500">Un viaje emocional a través del drama y el arte.</p>
-                        <div class="mt-4 flex items-center text-sm text-gray-500">
-                            <svg class="flex-shrink-0 mr-1.5 h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                            </svg>
-                            28 Nov, 2025
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Event 3 -->
-                <div class="group relative bg-gradient-to-br from-white/80 to-orange-50/50 backdrop-blur-sm rounded-2xl shadow-sm hover:shadow-lg transition-shadow overflow-hidden">
-                    <div class="w-full min-h-80 bg-gray-200 aspect-w-1 aspect-h-1 rounded-t-2xl overflow-hidden group-hover:opacity-75 lg:h-80 lg:aspect-none">
-                        <img src="~/images/breakfast_gov.png" alt="Breakfast with Gov" class="w-full h-full object-center object-cover lg:w-full lg:h-full">
-                    </div>
-                    <div class="p-6">
-                        <div class="flex justify-between">
-                            <div>
-                                <h3 class="text-lg font-bold text-gray-900">
-                                    <a href="#">
-                                        <span aria-hidden="true" class="absolute inset-0"></span>
-                                        Desayuno Gubernamental
-                                    </a>
-                                </h3>
-                                <p class="mt-1 text-sm text-gray-500">Hotel Embajador</p>
-                            </div>
-                            <p class="text-lg font-medium text-brand-orange">$100</p>
-                        </div>
-                        <p class="mt-2 text-sm text-gray-500">Networking con representantes del gobierno.</p>
-                        <div class="mt-4 flex items-center text-sm text-gray-500">
-                            <svg class="flex-shrink-0 mr-1.5 h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                            </svg>
-                            01 Dic, 2025
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Event 4 -->
-                <div class="group relative bg-gradient-to-br from-white/80 to-orange-50/50 backdrop-blur-sm rounded-2xl shadow-sm hover:shadow-lg transition-shadow overflow-hidden">
-                    <div class="w-full min-h-80 bg-gray-200 aspect-w-1 aspect-h-1 rounded-t-2xl overflow-hidden group-hover:opacity-75 lg:h-80 lg:aspect-none">
-                        <img src="~/images/hiking_pico_duarte.png" alt="Hiking Pico Duarte" class="w-full h-full object-center object-cover lg:w-full lg:h-full">
-                    </div>
-                    <div class="p-6">
-                        <div class="flex justify-between">
-                            <div>
-                                <h3 class="text-lg font-bold text-gray-900">
-                                    <a href="#">
-                                        <span aria-hidden="true" class="absolute inset-0"></span>
-                                        Escalada Pico Duarte
-                                    </a>
-                                </h3>
-                                <p class="mt-1 text-sm text-gray-500">Pico Duarte</p>
-                            </div>
-                            <p class="text-lg font-medium text-brand-orange">$200</p>
-                        </div>
-                        <p class="mt-2 text-sm text-gray-500">Aventura de toda una vida al pico más alto.</p>
-                        <div class="mt-4 flex items-center text-sm text-gray-500">
-                            <svg class="flex-shrink-0 mr-1.5 h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                            </svg>
-                            15 Ene, 2026
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Event 5 -->
-                <div class="group relative bg-gradient-to-br from-white/80 to-orange-50/50 backdrop-blur-sm rounded-2xl shadow-sm hover:shadow-lg transition-shadow overflow-hidden">
-                    <div class="w-full min-h-80 bg-gray-200 aspect-w-1 aspect-h-1 rounded-t-2xl overflow-hidden group-hover:opacity-75 lg:h-80 lg:aspect-none">
-                        <img src="~/images/christmas_dinner.png" alt="Christmas Dinner" class="w-full h-full object-center object-cover lg:w-full lg:h-full">
-                    </div>
-                    <div class="p-6">
-                        <div class="flex justify-between">
-                            <div>
-                                <h3 class="text-lg font-bold text-gray-900">
-                                    <a href="#">
-                                        <span aria-hidden="true" class="absolute inset-0"></span>
-                                        Cena Navideña
-                                    </a>
-                                </h3>
-                                <p class="mt-1 text-sm text-gray-500">Ayuntamiento</p>
-                            </div>
-                            <p class="text-lg font-medium text-brand-orange">$75</p>
-                        </div>
-                        <p class="mt-2 text-sm text-gray-500">Celebra las fiestas con un gran banquete.</p>
-                        <div class="mt-4 flex items-center text-sm text-gray-500">
-                            <svg class="flex-shrink-0 mr-1.5 h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                            </svg>
-                            24 Dic, 2025
-                        </div>
-                    </div>
-                </div>
-
+                }
             </div>
-        </div>
+        }
+        else
+        {
+            <div class="text-center py-12">
+                <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <h3 class="mt-2 text-sm font-medium text-gray-900">No se encontraron eventos</h3>
+                <p class="mt-1 text-sm text-gray-500">Intenta ajustar tus filtros de búsqueda.</p>
+                <div class="mt-6">
+                    <a href="/" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-brand-orange hover:bg-brand-orange/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-orange">
+                        Ver todos los eventos
+                    </a>
+                </div>
+            </div>
+        }
     </div>
 </div>

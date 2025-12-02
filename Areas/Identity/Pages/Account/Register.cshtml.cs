@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
 using System.ComponentModel.DataAnnotations;
+using System.Security.Claims;
 using System.Text;
 using System.Text.Encodings.Web;
 
@@ -43,6 +44,10 @@ namespace ticket_land.Areas.Identity.Pages.Account
 
         public class InputModel
         {
+            [Required(ErrorMessage = "El nombre completo es requerido")]
+            [Display(Name = "Nombre Completo")]
+            public string FullName { get; set; }
+
             [Required(ErrorMessage = "El correo electrónico es requerido")]
             [EmailAddress(ErrorMessage = "Formato de correo inválido")]
             [Display(Name = "Correo Electrónico")]
@@ -60,10 +65,19 @@ namespace ticket_land.Areas.Identity.Pages.Account
             public string ConfirmPassword { get; set; }
         }
 
-        public async Task OnGetAsync(string returnUrl = null)
+        public async Task<IActionResult> OnGetAsync(string returnUrl = null)
         {
+            if (_signInManager.IsSignedIn(User))
+            {
+                var user = await _userManager.GetUserAsync(User);
+                var dashboard = user != null && await _userManager.IsInRoleAsync(user, "Admin") ? "/Admin/Dashboard" : "/User/Dashboard";
+                return Redirect(dashboard);
+            }
+
             ReturnUrl = returnUrl;
             ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
+
+            return Page();
         }
 
         public async Task<IActionResult> OnPostAsync(string returnUrl = null)
@@ -81,6 +95,12 @@ namespace ticket_land.Areas.Identity.Pages.Account
                 if (result.Succeeded)
                 {
                     _logger.LogInformation("User created a new account with password.");
+
+                    // Add FullName claim
+                    await _userManager.AddClaimAsync(user, new Claim("FullName", Input.FullName));
+
+                    // Asignar rol "User" al nuevo usuario
+                    await _userManager.AddToRoleAsync(user, "User");
 
                     var userId = await _userManager.GetUserIdAsync(user);
                     var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);
@@ -101,6 +121,7 @@ namespace ticket_land.Areas.Identity.Pages.Account
                     else
                     {
                         await _signInManager.SignInAsync(user, isPersistent: false);
+                        TempData["SuccessMessage"] = "¡Cuenta creada exitosamente! Bienvenido.";
                         return LocalRedirect(returnUrl);
                     }
                 }

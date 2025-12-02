@@ -12,7 +12,7 @@ using ticket_land.Data;
 namespace ticket_land.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20251123201139_InitialCreate")]
+    [Migration("20251201140201_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -333,8 +333,6 @@ namespace ticket_land.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("EventId");
-
-                    b.HasIndex("Status");
 
                     b.HasIndex("UserId");
 
