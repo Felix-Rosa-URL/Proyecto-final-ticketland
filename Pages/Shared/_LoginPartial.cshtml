@@ -16,8 +16,9 @@
         <div id="userMenu" class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg z-10 hidden border">
             <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" asp-area="" asp-page="@dashboardPage">@dashboardText</a>
             <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" asp-area="" asp-page="/Reservations/MyReservations">Mis Reservas</a>
-            <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/Index", new { area = "" })">
-                <button type="submit" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Cerrar Sesión</button>
+            <form method="post" action="/Logout" class="inline">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 w-full text-left">Cerrar Sesión</button>
             </form>
         </div>
     </li>

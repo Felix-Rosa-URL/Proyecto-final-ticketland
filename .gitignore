@@ -1,0 +1,48 @@
+# Build
+bin/
+obj/
+
+# User-specific
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Secrets y configuraciones locales
+appsettings.Development.json
+appsettings.Local.json
+appsettings.*.local.json
+*.db
+*.sqlite
+*.p12
+*.key
+*.pem
+*.crt
+*.env
+*.secret
+
+# Docker
+**/uploads/
+
+# Otros
+wwwroot/uploads/
+wwwroot/lib/
+
+# Entity Framework
+Migrations/*Designer.cs
+
+# Notebooks
+*.ipynb_checkpoints
+
+# Credentials
+credentials.txt

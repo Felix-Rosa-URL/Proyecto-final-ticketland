@@ -15,103 +15,125 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property.EnforceExtendedAnalyzerRules = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v9.0
 build_property.RootNamespace = ticket_land
 build_property.RootNamespace = ticket_land
-build_property.ProjectDir = C:\Users\0x1\Desktop\ticket_land\
+build_property.ProjectDir = C:\Users\junit\OneDrive\Desktop\7mo cuatrismestre\ticket_land (3)\ticket_land\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 9.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = C:\Users\0x1\Desktop\ticket_land
+build_property.MSBuildProjectDirectory = C:\Users\junit\OneDrive\Desktop\7mo cuatrismestre\ticket_land (3)\ticket_land
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 9.0
 build_property.EnableCodeStyleSeverity = 
 
-[C:/Users/0x1/Desktop/ticket_land/Areas/Identity/Pages/Account/Login.cshtml]
+[C:/Users/junit/OneDrive/Desktop/7mo cuatrismestre/ticket_land (3)/ticket_land/Areas/Identity/Pages/Account/Login.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxMb2dpbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/0x1/Desktop/ticket_land/Areas/Identity/Pages/Account/Register.cshtml]
+[C:/Users/junit/OneDrive/Desktop/7mo cuatrismestre/ticket_land (3)/ticket_land/Areas/Identity/Pages/Account/Logout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxMb2dvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/junit/OneDrive/Desktop/7mo cuatrismestre/ticket_land (3)/ticket_land/Areas/Identity/Pages/Account/Register.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxSZWdpc3Rlci5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/0x1/Desktop/ticket_land/Areas/Identity/Pages/_ViewImports.cshtml]
+[C:/Users/junit/OneDrive/Desktop/7mo cuatrismestre/ticket_land (3)/ticket_land/Areas/Identity/Pages/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/0x1/Desktop/ticket_land/Areas/Identity/Pages/_ViewStart.cshtml]
+[C:/Users/junit/OneDrive/Desktop/7mo cuatrismestre/ticket_land (3)/ticket_land/Areas/Identity/Pages/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/0x1/Desktop/ticket_land/Pages/Admin/Dashboard.cshtml]
+[C:/Users/junit/OneDrive/Desktop/7mo cuatrismestre/ticket_land (3)/ticket_land/Pages/Admin/Dashboard.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cRGFzaGJvYXJkLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/0x1/Desktop/ticket_land/Pages/Admin/Events/Create.cshtml]
+[C:/Users/junit/OneDrive/Desktop/7mo cuatrismestre/ticket_land (3)/ticket_land/Pages/Admin/Events/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cRXZlbnRzXENyZWF0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/0x1/Desktop/ticket_land/Pages/Admin/Events/Delete.cshtml]
+[C:/Users/junit/OneDrive/Desktop/7mo cuatrismestre/ticket_land (3)/ticket_land/Pages/Admin/Events/Delete.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cRXZlbnRzXERlbGV0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/0x1/Desktop/ticket_land/Pages/Admin/Events/Edit.cshtml]
+[C:/Users/junit/OneDrive/Desktop/7mo cuatrismestre/ticket_land (3)/ticket_land/Pages/Admin/Events/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cRXZlbnRzXEVkaXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/0x1/Desktop/ticket_land/Pages/Admin/Events/Index.cshtml]
+[C:/Users/junit/OneDrive/Desktop/7mo cuatrismestre/ticket_land (3)/ticket_land/Pages/Admin/Events/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cRXZlbnRzXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/0x1/Desktop/ticket_land/Pages/Admin/Finance.cshtml]
+[C:/Users/junit/OneDrive/Desktop/7mo cuatrismestre/ticket_land (3)/ticket_land/Pages/Admin/Finance.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cRmluYW5jZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/0x1/Desktop/ticket_land/Pages/Admin/Reservations/Index.cshtml]
+[C:/Users/junit/OneDrive/Desktop/7mo cuatrismestre/ticket_land (3)/ticket_land/Pages/Admin/Reservations/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cUmVzZXJ2YXRpb25zXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/0x1/Desktop/ticket_land/Pages/Events/Details.cshtml]
+[C:/Users/junit/OneDrive/Desktop/7mo cuatrismestre/ticket_land (3)/ticket_land/Pages/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRXJyb3IuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/junit/OneDrive/Desktop/7mo cuatrismestre/ticket_land (3)/ticket_land/Pages/Events/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRXZlbnRzXERldGFpbHMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/0x1/Desktop/ticket_land/Pages/Index.cshtml]
+[C:/Users/junit/OneDrive/Desktop/7mo cuatrismestre/ticket_land (3)/ticket_land/Pages/Events/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRXZlbnRzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/junit/OneDrive/Desktop/7mo cuatrismestre/ticket_land (3)/ticket_land/Pages/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/0x1/Desktop/ticket_land/Pages/Reservations/MyReservations.cshtml]
+[C:/Users/junit/OneDrive/Desktop/7mo cuatrismestre/ticket_land (3)/ticket_land/Pages/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJpdmFjeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/junit/OneDrive/Desktop/7mo cuatrismestre/ticket_land (3)/ticket_land/Pages/Reservations/MyReservations.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUmVzZXJ2YXRpb25zXE15UmVzZXJ2YXRpb25zLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/0x1/Desktop/ticket_land/Pages/Shared/_LayoutAuthenticated.cshtml]
+[C:/Users/junit/OneDrive/Desktop/7mo cuatrismestre/ticket_land (3)/ticket_land/Pages/Seed.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2VlZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/junit/OneDrive/Desktop/7mo cuatrismestre/ticket_land (3)/ticket_land/Pages/Shared/_LayoutAuthenticated.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9MYXlvdXRBdXRoZW50aWNhdGVkLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/0x1/Desktop/ticket_land/Pages/Shared/_LoginPartial.cshtml]
+[C:/Users/junit/OneDrive/Desktop/7mo cuatrismestre/ticket_land (3)/ticket_land/Pages/Shared/_LoginPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9Mb2dpblBhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/0x1/Desktop/ticket_land/Pages/Shared/_ValidationScriptsPartial.cshtml]
+[C:/Users/junit/OneDrive/Desktop/7mo cuatrismestre/ticket_land (3)/ticket_land/Pages/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/0x1/Desktop/ticket_land/Pages/User/Dashboard.cshtml]
+[C:/Users/junit/OneDrive/Desktop/7mo cuatrismestre/ticket_land (3)/ticket_land/Pages/User/Dashboard.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVXNlclxEYXNoYm9hcmQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/0x1/Desktop/ticket_land/Pages/User/Profile.cshtml]
+[C:/Users/junit/OneDrive/Desktop/7mo cuatrismestre/ticket_land (3)/ticket_land/Pages/User/Profile.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVXNlclxQcm9maWxlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/0x1/Desktop/ticket_land/Pages/_ViewImports.cshtml]
+[C:/Users/junit/OneDrive/Desktop/7mo cuatrismestre/ticket_land (3)/ticket_land/Pages/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/0x1/Desktop/ticket_land/Pages/_ViewStart.cshtml]
+[C:/Users/junit/OneDrive/Desktop/7mo cuatrismestre/ticket_land (3)/ticket_land/Pages/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/0x1/Desktop/ticket_land/Pages/Shared/_Layout.cshtml]
+[C:/Users/junit/OneDrive/Desktop/7mo cuatrismestre/ticket_land (3)/ticket_land/Pages/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = b-5dmpzd5f3r

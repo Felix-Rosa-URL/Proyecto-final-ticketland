@@ -59,6 +59,7 @@ namespace ticket_land.Pages.Admin.Events
 
             Event.CreatedById = user.Id;
             Event.CreatedAt = DateTime.UtcNow;
+            Event.Date = Event.Date.ToUniversalTime();
 
             // Manejo de subida de imagen
             if (ImageUpload != null)
@@ -88,7 +89,7 @@ namespace ticket_land.Pages.Admin.Events
             _context.Events.Add(Event);
             await _context.SaveChangesAsync();
 
-            return RedirectToPage("./Index");
+            return RedirectToPage("/Index");
         }
     }
 }

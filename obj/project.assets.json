@@ -6718,23 +6718,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\0x1\\.nuget\\packages\\": {},
+    "C:\\Users\\junit\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\0x1\\Desktop\\ticket_land\\ticket_land.csproj",
+      "projectUniqueName": "C:\\Users\\junit\\OneDrive\\Desktop\\7mo cuatrismestre\\ticket_land (3)\\ticket_land\\ticket_land.csproj",
       "projectName": "ticket_land",
-      "projectPath": "C:\\Users\\0x1\\Desktop\\ticket_land\\ticket_land.csproj",
-      "packagesPath": "C:\\Users\\0x1\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\0x1\\Desktop\\ticket_land\\obj\\",
+      "projectPath": "C:\\Users\\junit\\OneDrive\\Desktop\\7mo cuatrismestre\\ticket_land (3)\\ticket_land\\ticket_land.csproj",
+      "packagesPath": "C:\\Users\\junit\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\junit\\OneDrive\\Desktop\\7mo cuatrismestre\\ticket_land (3)\\ticket_land\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\0x1\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\junit\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -6761,7 +6761,7 @@
         "auditLevel": "low",
         "auditMode": "direct"
       },
-      "SdkAnalysisLevel": "9.0.300"
+      "SdkAnalysisLevel": "10.0.100"
     },
     "frameworks": {
       "net9.0": {
@@ -6803,6 +6803,24 @@
         ],
         "assetTargetFallback": true,
         "warn": true,
+        "downloadDependencies": [
+          {
+            "name": "Microsoft.AspNetCore.App.Ref",
+            "version": "[9.0.11, 9.0.11]"
+          },
+          {
+            "name": "Microsoft.NETCore.App.Host.win-x64",
+            "version": "[9.0.11, 9.0.11]"
+          },
+          {
+            "name": "Microsoft.NETCore.App.Ref",
+            "version": "[9.0.11, 9.0.11]"
+          },
+          {
+            "name": "Microsoft.WindowsDesktop.App.Ref",
+            "version": "[9.0.11, 9.0.11]"
+          }
+        ],
         "frameworkReferences": {
           "Microsoft.AspNetCore.App": {
             "privateAssets": "none"
@@ -6811,7 +6829,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.308/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.100/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

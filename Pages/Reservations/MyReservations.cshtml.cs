@@ -19,7 +19,7 @@ namespace ticket_land.Pages.Reservations
             _userManager = userManager;
         }
 
-        public IList<Reservation> Reservations { get; set; } = default!;
+        public IList<Reservation> Reservations { get; set; } = new List<Reservation>();
 
         public async Task OnGetAsync()
         {

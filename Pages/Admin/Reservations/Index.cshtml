@@ -21,7 +21,7 @@
                         <thead class="bg-gray-50">
                             <tr>
                                 <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Evento</th>
-                                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Usuario</th>
+                                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Nombre</th>
                                 <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Fecha Reserva</th>
                                 <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Tickets</th>
                                 <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Total</th>
@@ -32,11 +32,11 @@
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-200 bg-white">
-                            @foreach (var item in Model.Reservations)
+                            @foreach (var item in Model.ReservationViewModels)
                             {
                                 <tr>
-                                    <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">@item.Event?.Title</td>
-                                    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">@item.User?.UserName</td>
+                                    <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">@item.EventTitle</td>
+                                    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">@item.UserFullName</td>
                                     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">@item.ReservationDate.ToShortDateString()</td>
                                     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">@item.NumberOfTickets</td>
                                     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">RD$ @item.TotalPrice.ToString("N2")</td>

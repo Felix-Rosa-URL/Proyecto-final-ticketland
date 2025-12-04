@@ -39,7 +39,7 @@ namespace ticket_land.Data
                 var createPowerUser = await userManager.CreateAsync(adminUser, "Admin123!");
                 if (createPowerUser.Succeeded)
                 {
-                    await userManager.AddClaimAsync(adminUser, new Claim("FullName", "Administrador"));
+                    await userManager.AddClaimAsync(adminUser, new Claim("FullName", "Junior Paulino"));
                     await userManager.AddToRoleAsync(adminUser, "Admin");
                 }
             }
@@ -59,7 +59,7 @@ namespace ticket_land.Data
                 var createUser = await userManager.CreateAsync(normalUser, "User123!");
                 if (createUser.Succeeded)
                 {
-                    await userManager.AddClaimAsync(normalUser, new Claim("FullName", "Usuario Normal"));
+                    await userManager.AddClaimAsync(normalUser, new Claim("FullName", "Junior Paulino"));
                     await userManager.AddToRoleAsync(normalUser, "User");
                 }
             }

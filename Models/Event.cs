@@ -40,8 +40,6 @@ namespace ticket_land.Models
         [StringLength(500)]
         public string? ImageUrl { get; set; }
 
-        [StringLength(100)]
-        public string? Category { get; set; }
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 

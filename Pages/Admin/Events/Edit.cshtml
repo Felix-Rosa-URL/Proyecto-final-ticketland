@@ -38,23 +38,6 @@
                         <span asp-validation-for="Event.Description" class="text-red-500 text-sm"></span>
                     </div>
 
-                    <div class="sm:col-span-3">
-                        <label asp-for="Event.Category" class="block text-sm font-medium text-gray-700">Categoría</label>
-                        <div class="mt-1">
-                            <select asp-for="Event.Category" class="shadow-sm focus:ring-brand-orange focus:border-brand-orange block w-full sm:text-sm border-gray-300 rounded-md">
-                                <option value="">Seleccione una categoría</option>
-                                <option value="Tecnología">Tecnología</option>
-                                <option value="Arte y Cultura">Arte y Cultura</option>
-                                <option value="Negocios">Negocios</option>
-                                <option value="Deportes">Deportes</option>
-                                <option value="Gastronomía">Gastronomía</option>
-                                <option value="Música">Música</option>
-                                <option value="Otro">Otro</option>
-                            </select>
-                        </div>
-                        <span asp-validation-for="Event.Category" class="text-red-500 text-sm"></span>
-                    </div>
-
                     <div class="sm:col-span-6">
                         <label asp-for="Event.Location" class="block text-sm font-medium text-gray-700">Ubicación</label>
                         <div class="mt-1">

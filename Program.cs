@@ -26,11 +26,12 @@ namespace ticket_land
                 options.ExpireTimeSpan = TimeSpan.FromDays(14); // Duración cuando "Recordarme" está activo
                 options.SlidingExpiration = true;
                 options.LoginPath = "/Account/Login";
-                options.LogoutPath = "/Account/Logout";
+                options.LogoutPath = "/Logout";
                 options.AccessDeniedPath = "/Account/AccessDenied";
             });
 
             builder.Services.AddRazorPages();
+            builder.Services.AddControllers();
 
             var app = builder.Build();
 
@@ -56,6 +57,7 @@ namespace ticket_land
             app.MapStaticAssets();
             app.MapRazorPages()
                .WithStaticAssets();
+            app.MapControllers();
 
             using (var scope = app.Services.CreateScope())
             {

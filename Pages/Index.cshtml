@@ -5,7 +5,6 @@
 }
 
 <div class="relative bg-gradient-to-br from-orange-50/30 to-yellow-50/30 overflow-hidden">
-    <!-- Hero Section -->
     <div class="max-w-7xl mx-auto">
         <div class="relative z-10 pb-8 bg-gradient-to-br from-orange-50/30 to-yellow-50/30 sm:pb-16 md:pb-20 lg:max-w-2xl lg:w-full lg:pb-28 xl:pb-32">
             <svg class="hidden lg:block absolute right-0 inset-y-0 h-full w-48 text-orange-50/30 transform translate-x-1/2" fill="currentColor" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -33,128 +32,12 @@
         </div>
     </div>
     <div class="lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2">
-        <img class="h-56 w-full object-cover sm:h-72 md:h-96 lg:w-full lg:h-full" src="~/images/tech_workshop.png" alt="Featured Event">
+        <img class="h-56 w-full object-cover sm:h-72 md:h-96 lg:w-full lg:h-full" src="~/images/theater_play.png" alt="Featured Event">
     </div>
 </div>
 
-<!-- Search and Filter Section -->
-<div id="events" class="bg-white py-8 border-b border-gray-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <form method="get" class="space-y-4">
-            <!-- Search Bar -->
-            <div class="flex flex-col md:flex-row gap-4">
-                <div class="flex-1">
-                    <label for="SearchTerm" class="block text-sm font-medium text-gray-700 mb-1">Buscar eventos</label>
-                    <div class="relative">
-                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                            <svg class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                            </svg>
-                        </div>
-                        <input type="text" name="SearchTerm" value="@Model.SearchTerm" class="pl-10 block w-full border-gray-300 rounded-md shadow-sm focus:ring-brand-orange focus:border-brand-orange sm:text-sm" placeholder="Buscar por título, descripción o ubicación..." />
-                    </div>
-                </div>
-                <div class="flex items-end">
-                    <button type="submit" class="w-full md:w-auto inline-flex justify-center items-center px-6 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-brand-orange hover:bg-brand-orange/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-orange">
-                        <svg class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                        </svg>
-                        Buscar
-                    </button>
-                </div>
-            </div>
 
-            <!-- Filters -->
-            <details class="group">
-                <summary class="cursor-pointer list-none flex items-center text-sm font-medium text-gray-700 hover:text-brand-orange">
-                    <svg class="h-5 w-5 mr-2 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                    </svg>
-                    Filtros avanzados
-                </summary>
-
-                <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                    <!-- Category Filter -->
-                    <div>
-                        <label for="Category" class="block text-sm font-medium text-gray-700 mb-1">Categoría</label>
-                        <select name="Category" class="block w-full border-gray-300 rounded-md shadow-sm focus:ring-brand-orange focus:border-brand-orange sm:text-sm">
-                            <option value="">Todas las categorías</option>
-                            @foreach (var cat in Model.Categories)
-                            {
-                                <option value="@cat" selected="@(Model.Category == cat)">@cat</option>
-                            }
-                        </select>
-                    </div>
-
-                    <!-- Price Range -->
-                    <div>
-                        <label for="MinPrice" class="block text-sm font-medium text-gray-700 mb-1">Precio mínimo</label>
-                        <div class="relative">
-                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-500 text-sm">RD$</span>
-                            <input type="number" name="MinPrice" value="@Model.MinPrice" step="0.01" class="pl-12 block w-full border-gray-300 rounded-md shadow-sm focus:ring-brand-orange focus:border-brand-orange sm:text-sm" placeholder="0.00" />
-                        </div>
-                    </div>
-
-                    <div>
-                        <label for="MaxPrice" class="block text-sm font-medium text-gray-700 mb-1">Precio máximo</label>
-                        <div class="relative">
-                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-500 text-sm">RD$</span>
-                            <input type="number" name="MaxPrice" value="@Model.MaxPrice" step="0.01" class="pl-12 block w-full border-gray-300 rounded-md shadow-sm focus:ring-brand-orange focus:border-brand-orange sm:text-sm" placeholder="1000.00" />
-                        </div>
-                    </div>
-
-                    <!-- Date Range -->
-                    <div>
-                        <label for="StartDate" class="block text-sm font-medium text-gray-700 mb-1">Desde</label>
-                        <input type="date" name="StartDate" value="@Model.StartDate?.ToString("yyyy-MM-dd")" class="block w-full border-gray-300 rounded-md shadow-sm focus:ring-brand-orange focus:border-brand-orange sm:text-sm" />
-                    </div>
-
-                    <div>
-                        <label for="EndDate" class="block text-sm font-medium text-gray-700 mb-1">Hasta</label>
-                        <input type="date" name="EndDate" value="@Model.EndDate?.ToString("yyyy-MM-dd")" class="block w-full border-gray-300 rounded-md shadow-sm focus:ring-brand-orange focus:border-brand-orange sm:text-sm" />
-                    </div>
-
-                    <!-- Clear Filters -->
-                    <div class="flex items-end">
-                        <a href="/" class="w-full text-center inline-flex justify-center items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-orange">
-                            Limpiar filtros
-                        </a>
-                    </div>
-                </div>
-            </details>
-        </form>
-
-        @if (!string.IsNullOrEmpty(Model.SearchTerm) || !string.IsNullOrEmpty(Model.Category) || Model.MinPrice.HasValue || Model.MaxPrice.HasValue)
-        {
-            <div class="mt-4 flex items-center text-sm text-gray-600">
-                <span class="font-medium mr-2">Filtros activos:</span>
-                <div class="flex flex-wrap gap-2">
-                    @if (!string.IsNullOrEmpty(Model.SearchTerm))
-                    {
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-orange text-white">
-                            Búsqueda: @Model.SearchTerm
-                        </span>
-                    }
-                    @if (!string.IsNullOrEmpty(Model.Category))
-                    {
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-yellow text-white">
-                            @Model.Category
-                        </span>
-                    }
-                    @if (Model.MinPrice.HasValue || Model.MaxPrice.HasValue)
-                    {
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                            Precio: RD$ @(Model.MinPrice ?? 0) - RD$ @(Model.MaxPrice?.ToString() ?? "∞")
-                        </span>
-                    }
-                </div>
-            </div>
-        }
-    </div>
-</div>
-
-<!-- Events Grid -->
-<div class="bg-gray-50 py-12">
+<div id="events" class="bg-gray-50 py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-10">
             <h2 class="text-base text-brand-orange font-semibold tracking-wide uppercase">Próximamente</h2>
@@ -196,17 +79,10 @@
                         <div class="flex-1 min-w-0">
                             <h3 class="text-xl font-bold text-gray-900">
                                 <a href="/Events/Details/@evt.Id" class="hover:text-brand-orange">
-                                    <span aria-hidden="true" class="absolute inset-0"></span>
                                     @evt.Title
                                 </a>
                             </h3>
                             <p class="mt-1 text-sm text-gray-500">@evt.Location</p>
-                            @if (!string.IsNullOrEmpty(evt.Category))
-                            {
-                                <span class="mt-2 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-orange/10 text-brand-orange">
-                                    @evt.Category
-                                </span>
-                            }
                             <p class="mt-2 text-sm text-gray-600 line-clamp-2">@evt.Description</p>
                             <div class="mt-4 flex items-center justify-between">
                                 <div class="flex items-center space-x-6 text-sm text-gray-500">
@@ -248,7 +124,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <h3 class="mt-2 text-sm font-medium text-gray-900">No se encontraron eventos</h3>
-                <p class="mt-1 text-sm text-gray-500">Intenta ajustar tus filtros de búsqueda.</p>
+                <p class="mt-1 text-sm text-gray-500">No hay eventos disponibles en este momento.</p>
                 <div class="mt-6">
                     <a href="/" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-brand-orange hover:bg-brand-orange/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-orange">
                         Ver todos los eventos

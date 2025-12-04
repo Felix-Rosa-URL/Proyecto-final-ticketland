@@ -51,9 +51,6 @@ namespace ticket_land.Data
             builder.Entity<ticket_land.Models.Event>()
                 .HasIndex(e => e.Date);
 
-            builder.Entity<ticket_land.Models.Event>()
-                .HasIndex(e => e.Category);
-
             // Configurar tipos de columna para fechas (PostgreSQL timestamp with time zone)
             builder.Entity<ticket_land.Models.Event>()
                 .Property(e => e.Date)

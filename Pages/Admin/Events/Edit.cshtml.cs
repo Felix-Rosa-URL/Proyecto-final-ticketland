@@ -63,11 +63,10 @@ namespace ticket_land.Pages.Admin.Events
             eventToUpdate.Title = Event.Title;
             eventToUpdate.Description = Event.Description;
             eventToUpdate.Location = Event.Location;
-            eventToUpdate.Date = Event.Date;
+            eventToUpdate.Date = Event.Date.ToUniversalTime();
             eventToUpdate.Time = Event.Time;
             eventToUpdate.Price = Event.Price;
             eventToUpdate.MaxCapacity = Event.MaxCapacity;
-            eventToUpdate.Category = Event.Category;
             eventToUpdate.UpdatedAt = DateTime.UtcNow;
 
             // Manejo de subida de imagen
@@ -107,7 +106,7 @@ namespace ticket_land.Pages.Admin.Events
                 }
             }
 
-            return RedirectToPage("./Index");
+            return RedirectToPage("/Index");
         }
 
         private bool EventExists(int id)

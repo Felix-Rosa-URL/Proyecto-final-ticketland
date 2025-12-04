@@ -90,10 +90,11 @@ namespace ticket_land.Pages.Admin
 
             // Last 6 months revenue
             var sixMonthsAgo = DateTime.UtcNow.AddMonths(-6);
-            MonthlyData = await _context.Reservations
+            MonthlyData = _context.Reservations
                 .Where(r => r.Status == ReservationStatus.Confirmed &&
                            r.ReservationDate >= sixMonthsAgo)
                 .GroupBy(r => new { r.ReservationDate.Year, r.ReservationDate.Month })
+                .AsEnumerable()
                 .Select(g => new MonthlyRevenueData
                 {
                     Month = $"{g.Key.Year}-{g.Key.Month:D2}",
@@ -101,7 +102,7 @@ namespace ticket_land.Pages.Admin
                     ReservationCount = g.Count()
                 })
                 .OrderBy(m => m.Month)
-                .ToListAsync();
+                .ToList();
         }
     }
 }

@@ -1,0 +1,20 @@
+@page
+@model ticket_land.Areas.Identity.Pages.Account.LogoutModel
+@{
+    ViewData["Title"] = "Cerrar sesión";
+}
+
+<header>
+    <h1>@ViewData["Title"]</h1>
+    <p class="text-muted">¿Estás seguro de que quieres cerrar sesión?</p>
+</header>
+
+<div class="row">
+    <div class="col-md-4">
+        <section>
+            <form class="form-outline" method="post">
+                <button type="submit" class="w-100 btn btn-lg btn-primary">Cerrar sesión</button>
+            </form>
+        </section>
+    </div>
+</div>
